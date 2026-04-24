@@ -1,0 +1,10 @@
+com/paradigmas/controller/GreetingController.class
+com/paradigmas/aspect/LoggingAspect.class
+com/paradigmas/service/GreetingService.class
+com/paradigmas/aspect/AspectEventRecorder$AspectEvent.class
+com/paradigmas/service/TiendaService$Producto.class
+com/paradigmas/controller/WebController.class
+com/paradigmas/aspect/AspectEventRecorder.class
+com/paradigmas/service/TiendaService.class
+com/paradigmas/aspect/PerformanceAspect.class
+com/paradigmas/App.class

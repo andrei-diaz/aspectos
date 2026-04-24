@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Aspectos en vivo')}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<nav th:replace="~{fragments/layout :: nav(${activeTab})}"></nav>
+
+<main>
+    <div class="card">
+        <h2>Aspectos en vivo</h2>
+        <p>Cada fila es un evento capturado por un <em>advice</em> de AOP al interceptar un método de <code>TiendaService</code> o <code>GreetingService</code>. Los más recientes aparecen arriba.</p>
+
+        <div class="legend">
+            <span class="badge advice-before">@Before</span>
+            <span class="badge advice-around">@Around</span>
+            <span class="badge advice-returning">@AfterReturning</span>
+            <span class="badge advice-throwing">@AfterThrowing</span>
+            <span class="badge advice-after">@After</span>
+        </div>
+
+        <div th:if="${mensaje}"
+             th:classappend="${exito} ? 'alert success' : 'alert error'"
+             th:text="${mensaje}"></div>
+
+        <div class="actions-row">
+            <form method="post" th:action="@{/aspectos/demo-exito}">
+                <button type="submit">Disparar compra exitosa</button>
+            </form>
+            <form method="post" th:action="@{/aspectos/demo-error}">
+                <button type="submit" class="danger">Disparar compra con error</button>
+            </form>
+            <form method="post" th:action="@{/aspectos/demo-saludo}">
+                <button type="submit" class="secondary">Disparar saludo</button>
+            </form>
+            <form method="post" th:action="@{/aspectos/limpiar}">
+                <button type="submit" class="secondary">Limpiar eventos</button>
+            </form>
+        </div>
+
+        <p style="font-size:13px; color:#57606f;">La página se auto-actualiza cada 3 segundos. Total: <span th:text="${#lists.size(eventos)}">0</span> eventos.</p>
+
+        <div th:if="${#lists.isEmpty(eventos)}" class="empty">
+            Aún no hay eventos capturados. Dispara una acción arriba o ve a <a th:href="@{/comprar}">Comprar</a>.
+        </div>
+
+        <table th:unless="${#lists.isEmpty(eventos)}">
+            <thead>
+            <tr>
+                <th style="width:110px;">Hora</th>
+                <th style="width:160px;">Advice</th>
+                <th style="width:200px;">Método</th>
+                <th>Detalles</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${eventos}">
+                <td><code th:text="${e.timestamp}">00:00:00</code></td>
+                <td>
+                    <span class="badge" th:classappend="${e.cssClass}" th:text="${e.adviceType}">@Before</span>
+                </td>
+                <td><code th:text="${e.method}">metodo</code></td>
+                <td th:text="${e.details}">detalles</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script>
+    setTimeout(function () {
+        if (!document.hidden) window.location.reload();
+    }, 3000);
+</script>
+</body>
+</html>

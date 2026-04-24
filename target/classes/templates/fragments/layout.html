@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8"/>
+    <title th:text="${titulo}">Aspectos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<header th:fragment="header">
+    <h1>Demo de Spring AOP — Tienda</h1>
+</header>
+
+<nav th:fragment="nav(activeTab)">
+    <a th:href="@{/productos}" th:classappend="${activeTab == 'productos'} ? 'active'">Productos</a>
+    <a th:href="@{/comprar}" th:classappend="${activeTab == 'comprar'} ? 'active'">Comprar</a>
+    <a th:href="@{/aspectos}" th:classappend="${activeTab == 'aspectos'} ? 'active'">Aspectos en vivo</a>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Comprar')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<nav th:replace="~{fragments/layout :: nav(${activeTab})}"></nav>
+
+<main>
+    <div class="card">
+        <h2>Comprar producto</h2>
+        <p>Cada compra dispara todos los <em>advices</em> de <code>LoggingAspect</code> sobre <code>TiendaService.comprarProducto</code>. Si pones cantidad 0 verás <code>@AfterThrowing</code> en acción.</p>
+
+        <div th:if="${mensaje}"
+             th:classappend="${exito} ? 'alert success' : 'alert error'"
+             th:text="${mensaje}"></div>
+
+        <form method="post" th:action="@{/comprar}">
+            <label for="producto">Producto</label>
+            <select id="producto" name="producto" required>
+                <option th:each="n : ${nombres}" th:value="${n}" th:text="${n}"></option>
+            </select>
+
+            <label for="cantidad">Cantidad</label>
+            <input id="cantidad" name="cantidad" type="number" value="1" required/>
+
+            <button type="submit">Comprar</button>
+        </form>
+
+        <p style="margin-top:20px; font-size:13px; color:#57606f;">
+            Después de comprar, ve a <a th:href="@{/aspectos}">Aspectos en vivo</a> para ver los eventos interceptados.
+        </p>
+    </div>
+</main>
+</body>
+</html>

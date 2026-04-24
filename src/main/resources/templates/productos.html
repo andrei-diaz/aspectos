@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Productos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<nav th:replace="~{fragments/layout :: nav(${activeTab})}"></nav>
+
+<main>
+    <div class="card">
+        <h2>Inventario</h2>
+        <p>Lista de productos disponibles en la tienda. El stock se reduce cuando haces una compra desde la pestaña <em>Comprar</em>.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Stock</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${productos}">
+                <td th:text="${p.nombre}">Producto</td>
+                <td>
+                    <span th:text="${p.stock}"
+                          th:classappend="${p.stock &lt; 3} ? 'stock-bajo' : 'stock-ok'">0</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
